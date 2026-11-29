@@ -57,9 +57,11 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
-            onTap: () {
-              Navigator.push(
-                context,
+            onTap: () async {
+              final navigator = Navigator.of(context);
+              final ok = await ensureLoggedIn(context);
+              if (!ok || !context.mounted) return;
+              navigator.push(
                 MaterialPageRoute(
                   builder: (context) => const ProjectFormPage(),
                 ),
@@ -69,9 +71,11 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Experience'),
-            onTap: () {
-              Navigator.push(
-                context,
+            onTap: () async {
+              final navigator = Navigator.of(context);
+              final ok = await ensureLoggedIn(context);
+              if (!ok || !context.mounted) return;
+              navigator.push(
                 MaterialPageRoute(
                   builder: (context) => const ExperienceFormPage(),
                 ),

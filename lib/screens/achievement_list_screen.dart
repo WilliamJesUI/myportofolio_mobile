@@ -104,7 +104,7 @@ class _AchievementListScreenState extends State<AchievementListScreen> {
                           color: Colors.orange,
                         ),
                         const SizedBox(width: 4),
-                        Text('${achievement.flamedBy.length}'),
+                        Text('${achievement.flameCount}'),
                       ],
                     ),
                     onTap: () {

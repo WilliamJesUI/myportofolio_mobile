@@ -31,7 +31,7 @@ class AchievementDetailScreen extends StatelessWidget {
             children: [
               const Icon(Icons.local_fire_department, color: Colors.orange),
               const SizedBox(width: 4),
-              Text('${achievement.flamedBy.length} flames'),
+              Text('${achievement.flameCount} flames'),
             ],
           ),
         ],

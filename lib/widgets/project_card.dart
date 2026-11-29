@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/achievement_form.dart';
 import 'package:myportofolio_mobile/screens/achievement_list_screen.dart';
+import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/services/auth_guard.dart'; // wherever ensureLoggedIn lives
 import 'package:provider/provider.dart';
@@ -50,13 +52,33 @@ class ItemCard extends StatelessWidget {
             );
           }
 
+          if (item.name == "View Experiences") {
+            navigator.push(
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
+              ),
+            );
+          }
+
+          if (item.name == "View Projects") {
+            navigator.push(
+              MaterialPageRoute(
+                builder: (context) => const ProjectListScreen(),
+              ),
+            );
+          }
+
           if (item.name == "Add Project") {
+            final ok = await ensureLoggedIn(context);
+            if (!ok || !context.mounted) return;
             navigator.push(
               MaterialPageRoute(builder: (context) => const ProjectFormPage()),
             );
           }
 
           if (item.name == "Add Experience") {
+            final ok = await ensureLoggedIn(context);
+            if (!ok || !context.mounted) return;
             navigator.push(
               MaterialPageRoute(
                 builder: (context) => const ExperienceFormPage(),
