@@ -8,8 +8,8 @@ class Project {
     this.id,
     required this.name,
     this.description = "",
-    this.thumbnail = "",
-    this.downloadUrl = "",
+    this.thumbnail,
+    this.downloadUrl,
   });
 
   @JsonKey(includeToJson: false)

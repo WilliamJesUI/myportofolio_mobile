@@ -9,7 +9,9 @@ class Achievement {
     required this.name,
     required this.description,
     this.thumbnail,
-    this.flamedBy = const [],
+    this.flameCount = 0,
+    this.isFlamed = false,
+    this.flamedByNames = "",
     this.id,
   });
 
@@ -22,9 +24,14 @@ class Achievement {
   final String description;
   final String? thumbnail;
 
-  /// IDs of the users who flamed this achievement (read-only on the server side).
-  @JsonKey(defaultValue: [], includeToJson: false)
-  final List<int> flamedBy;
+  @JsonKey(includeToJson: false)
+  final int flameCount;
+
+  @JsonKey(includeToJson: false)
+  final bool isFlamed;
+
+  @JsonKey(includeToJson: false)
+  final String flamedByNames;
 
   Map<String, dynamic> toJson() => _$AchievementToJson(this);
 }
