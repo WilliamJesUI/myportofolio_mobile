@@ -107,13 +107,14 @@ class _AchievementListScreenState extends State<AchievementListScreen> {
                         Text('${achievement.flameCount}'),
                       ],
                     ),
-                    onTap: () {
-                      Navigator.of(context).push(
+                    onTap: () async {
+                      final changed = await Navigator.of(context).push<bool>(
                         MaterialPageRoute(
                           builder: (_) =>
                               AchievementDetailScreen(achievement: achievement),
                         ),
                       );
+                      if (changed == true && mounted) _reload();
                     },
                   ),
                 );

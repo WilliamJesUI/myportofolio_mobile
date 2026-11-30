@@ -96,12 +96,13 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    onTap: () {
-                      Navigator.of(context).push(
+                    onTap: () async {
+                      final changed = await Navigator.of(context).push<bool>(
                         MaterialPageRoute(
                           builder: (_) => ProjectDetailScreen(project: project),
                         ),
                       );
+                      if (changed == true && mounted) _reload();
                     },
                   ),
                 );

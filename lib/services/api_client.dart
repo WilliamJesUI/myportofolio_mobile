@@ -131,6 +131,22 @@ class ApiClient {
     _ensureSuccess(response);
   }
 
+  Future<void> deleteProject(String id, {required String token}) async {
+    final response = await _client.delete(
+      _uri('/api/v1/projects/$id/'),
+      headers: {'Accept': 'application/json', 'Authorization': 'Token $token'},
+    );
+    _ensureSuccess(response);
+  }
+
+  Future<void> deleteAchievement(String id, {required String token}) async {
+    final response = await _client.delete(
+      _uri('/api/v1/achievements/$id/'),
+      headers: {'Accept': 'application/json', 'Authorization': 'Token $token'},
+    );
+    _ensureSuccess(response);
+  }
+
   Future<String> obtainToken(String username, String password) async {
     final response = await _client.post(
       _uri('/api/v1/auth/token/'),
