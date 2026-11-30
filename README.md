@@ -86,3 +86,15 @@ It assumed starred_by_names was a list. The serializer returns a comma-separated
 It suggested a DRF ViewSet and router, but my project uses function-based views.
 
 Conclusion, AI was really helpful in explaining concepts and help learn syntax, but it struggled understanding the full concept of the application. So I had to intervene everytime it made assumptions about the application structure since it doesn't have full access to the project.
+
+
+[![CI](https://github.com/WilliamJesUI/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/WilliamJesUI/myportofolio_mobile/actions/workflows/main.yaml)
+
+# MyPortfolio Mobile
+
+## Backend
+- Django backend repository: https://github.com/WilliamJesUI/myportofolio
+- Deployed API: https://william-jesiel-myportofolio.pws.cs.ui.ac.id/api/v1/
+
+## Setup
+...
