@@ -41,3 +41,48 @@ For example, the form rejects a name made only of spaces (" "), because the vali
 
 AI Disclosure:
 I used Claude to help understand Flutter concepts (padding, navigation, widgets), debug errors (a missing return, hot reload errors), review my code against the assignment checklist, and draft suggestions for validators and the shared AppBar.
+
+### Assignment 9
+1. fieldRename: FieldRename.snake maps Dart's camelCase (starCount) to Django's snake_case (star_count) automatically.
+
+@JsonKey(includeToJson: false) keeps server-owned fields (id, starCount, isStarred, starredByNames) out of the POST body. Sending them would be redundant since the Django server is already able to calculate it.
+
+Raw maps are untyped (Map<String, dynamic>), so a typo/bug like json['star_cout'] compiles and silently returns null, and the mistake only shows up at runtime in a random widget.
+
+2. build() can run many times, if Future were created in build() there would be unnecessary HTTP request sent everytime build() runs. initState() runs once per screen instance, so the request is sent once.
+
+null doesn't give information/detail on what went wrong. Meanwhile ApiException can give out custom messages that inform the user on what went wrong depending on the HTTP response status code. Example like 401 logs the user out and asks them to log in again, 403 shows "Only the portfolio owner can delete this,"
+
+3. SessionAuthentication stores login state on the server in a session and gives the browser a cookie, which the browser sends automatically. TokenAuthentication has the client log in once at /api/v1/auth/token/, receive a key, and send it as Authorization: Token <key> on each request. 
+
+The mobile app uses tokens because a Flutter app has no browser cookie handling or CSRF flow, and cross-origin cookies are awkward for Flutter Web. SessionAuthentication stays enabled because the Django website still needs it. If it is removed the main website will no longer be working as intended.
+
+4. The build job reuses very_good_workflows to run build_runner, then checks formatting, runs static analysis, and runs tests with coverage. 
+
+The build_apk job depends on it, builds a release APK, and uploads it as the app-release-apk artifact. 
+
+*.g.dart files are gitignored because they're generated from the annotated model classes, so committing them would be redundant, cause merge conflicts, and risk stale code. CI doesn't need them in the repository because both jobs run build_runner to regenerate them before analyzing and building.
+
+### AI Disclosure
+I used claude
+
+### How I used it:
+I pasted screenshots of the tutorial and assignment steps, including the TODO comments, and asked how to complete them for my own models (Achievement, Experience, Project) instead of the tutorial's sample Project.
+
+I pasted my real files (settings.py, models.py, api_views.py, serializers.py, permissions.py, api_urls.py, and my Flutter screens) so the answers matched my code.
+When something broke, I pasted the error message or a screenshot and asked what it meant before changing anything.
+
+I asked "what does this do?" questions about concepts I didn't understand, such as dynamic, positional vs. named constructors, includeToJson, headers, and the .g.dart files.
+
+I asked for feedback on my own edits and had it point out mistakes in code I wrote, such as includeFromJson vs includeToJson and a typo in the Project constructor.
+
+Where the AI was wrong and I had to correct it:
+
+### Where it got wrong, I had to fix it:
+It assumed Achievement.flamed_by was a list of integers. The real JSON sends flame_count, is_flamed, and flamed_by_names, and I found this by comparing the model against the actual API response.
+
+It assumed starred_by_names was a list. The serializer returns a comma-separated string.
+
+It suggested a DRF ViewSet and router, but my project uses function-based views.
+
+Conclusion, AI was really helpful in explaining concepts and help learn syntax, but it struggled understanding the full concept of the application. So I had to intervene everytime it made assumptions about the application structure since it doesn't have full access to the project.
