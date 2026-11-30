@@ -32,7 +32,7 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('experiences')),
+      appBar: AppBar(title: const Text('Experiences')),
       drawer: const LeftDrawer(),
       body: FutureBuilder<List<Experience>>(
         future: _experiencesFuture,
@@ -91,9 +91,18 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                   child: ListTile(
                     title: Text(experience.title),
                     subtitle: Text(
-                      experience.description,
-                      maxLines: 2,
+                      '${experience.category}\n${experience.description}',
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
+                    ),
+                    isThreeLine: true,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.star, color: Colors.amber),
+                        const SizedBox(width: 4),
+                        Text('${experience.starCount}'),
+                      ],
                     ),
                     onTap: () {
                       Navigator.of(context).push(
