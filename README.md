@@ -94,7 +94,18 @@ Conclusion, AI was really helpful in explaining concepts and help learn syntax, 
 
 ## Backend
 - Django backend repository: https://github.com/WilliamJesUI/myportofolio
-- Deployed API: https://william-jesiel-myportofolio.pws.cs.ui.ac.id/api/v1/
+- Deployed API: https://william-jesiel-myportofolio.pws.cs.ui.ac.id/api/v1/projects/
 
 ## Setup
-...
+1. Install Flutter (3.47.9 stable was used) and clone this repository.
+2. Install packages:
+   `flutter pub get`
+3. Generate the JSON serialization code (`*.g.dart` is gitignored):
+   `dart run build_runner build --delete-conflicting-outputs`
+4. Run the app against the deployed API (Chrome):
+   `flutter run -d chrome --dart-define=API_BASE_URL=https://william-jesiel-myportofolio.pws.cs.ui.ac.id`
+5. Or run against a local Django server:
+   `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000`
+   (Android emulator: omit the define; it defaults to `http://10.0.2.2:8000`.)
+
+   
