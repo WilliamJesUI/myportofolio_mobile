@@ -104,13 +104,14 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                         Text('${experience.starCount}'),
                       ],
                     ),
-                    onTap: () {
-                      Navigator.of(context).push(
+                    onTap: () async {
+                      final changed = await Navigator.of(context).push<bool>(
                         MaterialPageRoute(
                           builder: (_) =>
                               ExperienceDetailScreen(experience: experience),
                         ),
                       );
+                      if (changed == true && mounted) _reload();
                     },
                   ),
                 );
